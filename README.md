@@ -1,59 +1,185 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+📚 Campus Master – Plateforme de Gestion Académique (Microservices)
 
-## About Laravel
+🎯 Présentation du projet
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Campus Master** est une plateforme web de gestion académique basée sur une architecture microservices :
+	•	👨‍🎓 Étudiants : inscription, connexion, profil, accès aux cours
+	•	👨‍🏫 Enseignants : gestion de leurs cours, chapitres, contenus
+	•	🧑‍💼 Admin : gestion des enseignants et des cours
+	•	📩 Envoi d’emails asynchrones via queue (jobs Laravel)
+	•	🌐 Frontend moderne en Next.js
+	•	📖 Documentation API avec Swagger / OpenAPI
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+⸻
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+🧱 Architecture globale
 
-## Learning Laravel
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Dossier / Fichier     | Description                                         |
+|----------------------|-----------------------------------------------------|
+| campus-master/       | Dossier racine du projet                            |
+| user-service/        | Authentification, gestion des étudiants et enseignants |
+| course-service/      | Cours, chapitres, contenus, devoirs (assignments)   |
+| frontend/            | Application web Next.js (interface utilisateur)     |
+| docs/                | Swagger & documentation technique                  |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Laravel Sponsors
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-### Premium Partners
+⚙️ Technologies utilisées
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Couche	Techno
+Backend	Laravel 10
+Frontend	Next.js 14 (App Router)
+Auth	Laravel Sanctum
+Queue	Laravel Queue (Database)
+DB	MySQL (MAMP / Docker)
+Docs API	Swagger (L5-Swagger)
+Architecture	Clean Architecture + Microservices
 
-## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Code of Conduct
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+🔌 Ports des microservices
 
-## Security Vulnerabilities
+Service	URL	Port
+```bash 
+User Service	http://127.0.0.1:8000	8000
+Course Service	http://127.0.0.1:8001	8001
+Frontend (Next.js)	http://localhost:3000	3000
+MySQL (MAMP)	localhost	888
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+🚀 Démarrage rapide (Installation)
 
-## License
+1️⃣ Cloner les dépôts
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+git clone https://github.com/ton-compte/campus-master-user-service.git
+git clone https://github.com/ton-compte/campus-master-course-service.git
+git clone https://github.com/ton-compte/campus-master-frontend.git
+
+
+🔧 Configuration du User Service
+``` bash 
+cd user-service
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+.env (exemple MAMP)
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=8889
+DB_DATABASE=user_service_db
+DB_USERNAME=root
+DB_PASSWORD=root
+
+``` bash
+php artisan migrate
+php artisan db:seed
+php artisan serve --port=8000
+
+```
+
+➡ API dispo sur :
+```👉 http://127.0.0.1:8000```
+
+🔧 Configuration du Course Service
+
+cd course-service
+composer install
+cp .env.example .env
+php artisan key:generate
+
+.env
+
+```bash 
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=8889
+DB_DATABASE=courses_service_db
+DB_USERNAME=root
+DB_PASSWORD=root
+```
+
+```bash
+php artisan migrate
+php artisan serve --port=8001
+```
+
+🌐 Frontend (Next.js)
+
+cd frontend
+npm install
+npm run dev
+
+➡ Application web :
+👉 ```http://localhost:3000```
+
+🔐 Authentification (Flow)
+	1.	L’étudiant / enseignant se connecte via user-service
+	2.	Le user-service renvoie un token Sanctum
+	3.	Le frontend stocke le token
+	4.	Toutes les requêtes vers course-service utilisent :
+
+Authorization: Bearer TOKEN
+
+📩 Envoi d’emails avec Queue (Laravel)
+
+⚡ Configuration
+
+Dans .env :
+``` bash
+QUEUE_CONNECTION=database
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=xxx@gmail.com
+MAIL_PASSWORD=xxxx
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=xxx@gmail.com
+MAIL_FROM_NAME="Campus Master"
+```
+
+📦 Créer les tables queue
+
+php artisan queue:table
+php artisan migrate
+
+▶ Lancer le worker (OBLIGATOIRE pour envoyer les emails)
+
+**Commande à exécuter pour lancer le worker de queue :**
+
+```bash
+php artisan queue:work
+ ```
+
+➡ Cette commande doit tourner pendant que tu testes l’envoi d’emails
+(ex: inscription étudiant, reset password, notification enseignant)
+
+👨‍🏫 Utilisation de la plateforme
+	1.	L’admin crée les enseignants
+	2.	Les enseignants se connectent
+	3.	Les enseignants créent leurs cours
+	4.	Les étudiants s’inscrivent
+	5.	Les étudiants consultent les cours
+	6.	Les emails sont envoyés via queue
+
+📁 ## Livrables
+
+- ✅ Code source GitHub
+- ✅ README technique
+- ✅ Swagger UI
+- ✅ Architecture microservices
+- ✅ Clean Architecture
+- ✅ Frontend Next.js
+- ✅ Système de queue (emails)
+
+
+🏁 Auteur
+
+**Ramatoulaye SADIO** et **Souleymane BARRO**
+Projet académique – Plateforme Campus Master
